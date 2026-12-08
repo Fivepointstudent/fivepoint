@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/*
+ * FivePoint design tokens (from the Blueprint & PRD, section 5).
+ * Use these via Tailwind classes, e.g. bg-navy, text-muted, border-line.
+ */
+@theme {
+  --color-navy: #14243a;
+  --color-teal: #245b78;
+  --color-teal-hover: #1d4a62;
+  --color-teal-soft: #e8f0f4;
+  --color-accent: #2d9c9a;
+  --color-accent-soft: #e6f4f3;
+  --color-canvas: #f7f9fb;
+  --color-surface: #ffffff;
+  --color-ink: #28303d;
+  /* Slightly darker than the PRD's #718096 so small text meets WCAG AA contrast. */
+  --color-muted: #5f6b7d;
+  --color-line: #e2e8f0;
+  --color-success: #23845b;
+  --color-success-soft: #e7f4ee;
+  --color-warning: #9a6a1c;
+  --color-warning-soft: #fbf3e4;
+  --color-error: #b94a48;
+  --color-error-soft: #f9eaea;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal;
+  }
+}
